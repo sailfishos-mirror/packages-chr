@@ -569,6 +569,10 @@ chr_var(Name) :- sub_atom(Name, 0, _, _, 'chr').
 %
 %   Colourisation of a toplevel term as read from the file.
 
+term_colours(Var, _) :-
+    var(Var),
+    !,
+    fail.
 term_colours((_Name @ Rule), delimiter - [ identifier, RuleColours ]) :-
     !,
     term_colours(Rule, RuleColours).
@@ -584,6 +588,9 @@ term_colours((Head ==> Body), delimiter - [ HeadColours, BodyColours ]) :-
     chr_head(Head, HeadColours),
     chr_body(Body, BodyColours).
 
+chr_head(Var, head) :-
+    var(Var),
+    !.
 chr_head(_C#_Id, delimiter - [ head, identifier ]) :- !.
 chr_head((A \ B), delimiter - [ AC, BC ]) :-
     !,
@@ -595,6 +602,9 @@ chr_head((A, B), functor - [ AC, BC ]) :-
     chr_head(B, BC).
 chr_head(_, head).
 
+chr_body(Var, body) :-
+    var(Var),
+    !.
 chr_body((Guard|Goal), delimiter - [ GuardColour, GoalColour ]) :-
     !,
     chr_body(Guard, GuardColour),
